@@ -21,7 +21,7 @@ import { SpecialOfferSection } from "@/components/sections/SpecialOfferSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ClosingSection } from "@/components/sections/ClosingSection";
 import { SiteFooter } from "@/components/sections/SiteFooter";
-import { estimateWithVouchers, getCheckoutHref, getOffersBySlugs, pickTestimonials, pickVideos, resolveCta } from "./actions";
+import { estimateWithVouchers, getCheckoutHref, getOffersBySlugs, pickTestimonials, pickVideos, resolveCta, toRecommendedOffer } from "./actions";
 import { pageConfig as c } from "./page.config";
 import type { Offer, SectionKey } from "./types";
 
@@ -36,7 +36,13 @@ export default function LandingPage() {
   const renderers: Record<SectionKey, () => ReactNode> = {
     hero: () => <HeroSection content={c.hero} cta={resolveCta(c.hero.cta)} />,
     challenges: () => <ChallengesSection content={c.challenges} cta={resolveCta(c.challenges.cta)} />,
-    awareness: () => <AwarenessSection content={c.awareness} cta={resolveCta(c.awareness.cta)} />,
+    awareness: () => (
+      <AwarenessSection
+        content={c.awareness}
+        mainOfferSlug={c.awareness.cta.offerSlug}
+        offers={getOffersBySlugs([...new Set([c.awareness.cta.offerSlug, ...c.awareness.conditions.map((x) => x.offerSlug)])]).map(toRecommendedOffer)}
+      />
+    ),
     earlyProof: () => (
       <EarlyProofSection
         content={c.earlyProof}

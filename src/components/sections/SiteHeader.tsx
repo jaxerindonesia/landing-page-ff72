@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, ShoppingCart, Sparkles } from "lucide-react";
+import { Menu, ShoppingCart } from "lucide-react";
 import type { AnnouncementContent, CtaLink, NavbarContent } from "@/modules/landing/types";
 import { container } from "@/components/shared/ui";
 import { cn } from "@/lib/utils";
@@ -18,9 +18,7 @@ export function SiteHeader({
     <>
       <a href={announcement.href} className="block bg-gradient-to-r from-[#1d4a35] via-[#2f6d45] to-[#1d4a35] text-white">
         <p className={cn(container, "flex min-h-9 items-center justify-center gap-2 py-1.5 text-center text-[11px] font-medium md:text-[13px]")}>
-          <Sparkles aria-hidden className="size-3.5 shrink-0 text-[#f2d77c]" />
           {announcement.text}
-          <Sparkles aria-hidden className="size-3.5 shrink-0 text-[#f2d77c]" />
         </p>
       </a>
       <header className="sticky top-0 z-40 border-b border-forest/10 bg-white/95 backdrop-blur">

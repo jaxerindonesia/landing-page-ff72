@@ -1,11 +1,18 @@
 import { Counter } from "@/components/shared/Counter";
-import { CtaButton } from "@/components/shared/CtaButton";
 import { OliveBranch, Title, card, container } from "@/components/shared/ui";
-import type { AwarenessContent, CtaLink } from "@/modules/landing/types";
+import type { AwarenessContent, RecommendedOffer } from "@/modules/landing/types";
 import { cn } from "@/lib/utils";
 import { BodySignalChecker } from "./BodySignalChecker";
 
-export function AwarenessSection({ content, cta }: { content: AwarenessContent; cta: CtaLink }) {
+export function AwarenessSection({
+  content,
+  offers,
+  mainOfferSlug,
+}: {
+  content: AwarenessContent;
+  offers: RecommendedOffer[];
+  mainOfferSlug: string;
+}) {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-paper to-[#eef5ea] py-12 md:py-20">
       <OliveBranch className="-right-6 -top-4 w-24 md:w-36" />
@@ -28,9 +35,15 @@ export function AwarenessSection({ content, cta }: { content: AwarenessContent; 
         <p className="mt-2 text-center text-[11px] italic text-muted">{content.statsNote}</p>
 
         <div className={cn(card, "mt-6 overflow-hidden md:mt-10")}>
-          <BodySignalChecker title={content.checkerTitle} hint={content.checkerHint} conditions={content.conditions} resultText={content.checkerResult}>
-            <CtaButton {...cta} location="awareness_checker" />
-          </BodySignalChecker>
+          <BodySignalChecker
+            title={content.checkerTitle}
+            hint={content.checkerHint}
+            conditions={content.conditions}
+            resultText={content.checkerResult}
+            recommend={content.recommend}
+            offers={offers}
+            mainOfferSlug={mainOfferSlug}
+          />
         </div>
       </div>
     </section>

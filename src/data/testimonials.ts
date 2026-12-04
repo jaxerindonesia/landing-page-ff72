@@ -74,16 +74,16 @@ export interface VideoTestimonial {
 }
 
 /**
- * File asli ada di assets-raw/TESTIMONI 2026/*.mov (40–130 MB per file) —
- * terlalu besar untuk di-serve langsung.
- * TODO: upload ke YouTube (unlisted) lalu isi youtubeId, atau kompres ke mp4 ≤ 8 MB.
+ * Hasil kompres dari assets-raw/TESTIMONI 2026/*.mov → MP4 720p H.264 (3–8 MB per file).
+ * Poster = frame dari masing-masing video.
  */
+const V = "/assets/videos";
 export const videoTestimonials: VideoTestimonial[] = [
-  { id: "t1", title: "Testimoni 1", youtubeId: null, poster: "/assets/photos/podcast-health-battle-1.webp" },
-  { id: "t2", title: "Testimoni 2", youtubeId: null, poster: "/assets/photos/podcast-health-battle-3.webp" },
-  { id: "zahir1", title: "Pak Zahir #1", youtubeId: null },
-  { id: "zahir2", title: "Pak Zahir #2", youtubeId: null },
-  { id: "zahir3", title: "Pak Zahir #3", youtubeId: null },
+  { id: "t1", title: "Testimoni 1", youtubeId: null, src: `${V}/testimoni-1.mp4`, poster: `${V}/testimoni-1.webp` },
+  { id: "t2", title: "Testimoni 2", youtubeId: null, src: `${V}/testimoni-2.mp4`, poster: `${V}/testimoni-2.webp` },
+  { id: "zahir1", title: "Pak Zahir #1", youtubeId: null, src: `${V}/pak-zahir-1.mp4`, poster: `${V}/pak-zahir-1.webp` },
+  { id: "zahir2", title: "Pak Zahir #2", youtubeId: null, src: `${V}/pak-zahir-2.mp4`, poster: `${V}/pak-zahir-2.webp` },
+  { id: "zahir3", title: "Pak Zahir #3", youtubeId: null, src: `${V}/pak-zahir-3.mp4`, poster: `${V}/pak-zahir-3.webp` },
 ];
 
 export function getTestimonialsByTopic(topics: string[]): Testimonial[] {

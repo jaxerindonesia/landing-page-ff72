@@ -97,6 +97,25 @@ export interface StatItem {
   source: string | null;
 }
 
+/** Sinyal tubuh di checker + paket yang direkomendasikan bila dipilih */
+export interface SignalCondition {
+  label: string;
+  offerSlug: string;
+}
+
+/** Data paket siap tampil di kartu rekomendasi */
+export interface RecommendedOffer {
+  slug: string;
+  name: string;
+  need: string;
+  image: string;
+  productNames: string[];
+  products: { id: ProductId; name: string; image: string }[];
+  price: number | null;
+  normalPrice: number | null;
+  href: string;
+}
+
 export interface AwarenessContent {
   title: SplitTitle;
   lead: string;
@@ -104,8 +123,20 @@ export interface AwarenessContent {
   statsNote: string;
   checkerTitle: string;
   checkerHint: string;
-  conditions: string[];
+  conditions: SignalCondition[];
   checkerResult: string;
+  recommend: {
+    title: string;
+    primaryBadge: string;
+    alsoTitle: string;
+    ctaLabel: string;
+    priceTbd: string;
+    /** Ajakan upgrade ke Complete Set saat rekomendasi utama = paket spesifik */
+    upgradeTitle: string;
+    /** {bundle} = nama paket, {extra} = produk tambahan */
+    upgradeText: string;
+    note: string;
+  };
   cta: CtaConfig;
 }
 
@@ -276,15 +307,27 @@ export interface ClosingContent {
   cta: CtaConfig;
 }
 
+export type SocialPlatform = "instagram" | "tiktok" | "youtube";
+
+export interface SocialLink {
+  platform: SocialPlatform;
+  label: string;
+  href: string;
+}
+
 export interface FooterContent {
   logo: ImageAsset;
   tagline: string;
   contactTitle: string;
   whatsappLabel: string;
   links: NavLink[];
+  socialTitle: string;
+  socials: SocialLink[];
   disclaimerTitle: string;
   disclaimer: string;
   copyright: string;
+  /** Kredit tersembunyi: muncul saat logo footer diklik 3x */
+  credits: { title: string; names: string[] };
 }
 
 export interface PageConfig {

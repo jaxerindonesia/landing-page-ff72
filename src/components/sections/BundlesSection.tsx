@@ -1,6 +1,6 @@
-import Image from "next/image";
-import { Activity, Droplet, Flame, HeartPulse, Leaf, Scale, Sparkles, Star } from "lucide-react";
+import { Activity, Droplet, Flame, HeartPulse, Leaf, Scale, Star, Waves } from "lucide-react";
 import { Fragment } from "react";
+import { BundleProducts } from "@/components/shared/BundleProducts";
 import { CtaButton } from "@/components/shared/CtaButton";
 import { OliveBranch, Title, card, container } from "@/components/shared/ui";
 import type { BundlesContent, Offer, Product, Testimonial } from "@/modules/landing/types";
@@ -18,22 +18,9 @@ const needIcons: Record<string, typeof Leaf> = {
   "set-kolesterol": HeartPulse,
   "set-fatty-liver": Activity,
   "set-asam-urat": Flame,
-  "set-gerd": Sparkles,
+  "set-gerd": Waves,
   "set-pencernaan": Leaf,
 };
-
-function BundleProducts({ products, className }: { products: Product[]; className?: string }) {
-  return (
-    <div className={cn("relative flex items-end justify-center gap-1", className)}>
-      {products.map((p) => (
-        <div key={p.id} className={cn("relative", p.id === "ghee" ? "h-16 w-14 md:h-24 md:w-20" : "h-28 w-9 md:h-40 md:w-12")}>
-          <Image src={p.image} alt={p.name} fill sizes="80px" className="object-contain object-bottom drop-shadow-[0_6px_8px_rgba(0,0,0,0.2)]" />
-        </div>
-      ))}
-      <span className="absolute -bottom-2 left-1/2 h-4 w-[90%] -translate-x-1/2 rounded-[50%] bg-gradient-to-b from-[#efe9de] to-[#d9cfbf]" />
-    </div>
-  );
-}
 
 /** Referensi 4: kartu Complete Set lebar + grid 2 kolom, testimoni disisipkan */
 export function BundlesSection({
