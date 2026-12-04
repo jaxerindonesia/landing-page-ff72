@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+!.env.example
+
+# aset mentah (besar & internal) — tidak di-commit
+/assets-raw/
