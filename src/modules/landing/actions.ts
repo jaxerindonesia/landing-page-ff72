@@ -21,6 +21,11 @@ export function buildOrderWhatsAppUrl(offer: Offer): string {
   return buildWhatsAppUrl(`Halo Admin Jaxlab, saya mau order ${offer.name}.`);
 }
 
+/** Produk satuan belum punya harga → order via WhatsApp admin dengan pesan otomatis */
+export function buildProductWhatsAppUrl(productName: string): string {
+  return buildWhatsAppUrl(`Halo Admin Jaxlab, saya mau order ${productName}.`);
+}
+
 export function getOffersBySlugs(slugs: string[]): Offer[] {
   return slugs.map((s) => offers.find((o) => o.slug === s)).filter((o): o is Offer => Boolean(o));
 }

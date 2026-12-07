@@ -5,7 +5,18 @@ import type { CtaLink, Product, ProductsContent } from "@/modules/landing/types"
 import { cn } from "@/lib/utils";
 
 /** SECTION 08 brief: lima produk, gaya kartu referensi (foto di panel krem + info) */
-export function ProductsSection({ content, products, cta }: { content: ProductsContent; products: Product[]; cta: CtaLink }) {
+export function ProductsSection({
+  content,
+  products,
+  cta,
+  productHrefs,
+}: {
+  content: ProductsContent;
+  products: Product[];
+  cta: CtaLink;
+  /** Link order per produk (WhatsApp), key = product id */
+  productHrefs: Record<string, string>;
+}) {
   return (
     <section id="produk" className="relative overflow-hidden bg-paper py-12 md:py-20">
       <OliveBranch className="-left-6 top-10 w-20 md:w-32" flip />
@@ -52,7 +63,7 @@ export function ProductsSection({ content, products, cta }: { content: ProductsC
                   <p className="text-[12px] text-muted">
                     {content.usagePrefix}: <strong className="font-serif text-lg text-forest-deep">{p.dose}</strong>
                   </p>
-                  <CtaButton {...cta} location={`product_${p.id}`} size="sm" className="px-5" />
+                  <CtaButton label={cta.label} href={productHrefs[p.id] ?? cta.href} location={`product_${p.id}`} size="sm" className="px-5" />
                 </div>
               </div>
             </article>

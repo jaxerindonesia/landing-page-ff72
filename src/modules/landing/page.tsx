@@ -21,7 +21,7 @@ import { SpecialOfferSection } from "@/components/sections/SpecialOfferSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ClosingSection } from "@/components/sections/ClosingSection";
 import { SiteFooter } from "@/components/sections/SiteFooter";
-import { estimateWithVouchers, getCheckoutHref, getOffersBySlugs, pickTestimonials, pickVideos, resolveCta, toRecommendedOffer } from "./actions";
+import { buildProductWhatsAppUrl, estimateWithVouchers,getCheckoutHref, getOffersBySlugs, pickTestimonials, pickVideos, resolveCta, toRecommendedOffer } from "./actions";
 import { pageConfig as c } from "./page.config";
 import type { Offer, SectionKey } from "./types";
 
@@ -56,7 +56,12 @@ export default function LandingPage() {
     introFF72: () => <IntroFF72Section content={c.introFF72} cta={resolveCta(c.introFF72.cta)} />,
     howItWorks: () => <HowItWorksSection content={c.howItWorks} products={products} whatsappHref={whatsappHref} />,
     products: () => (
-      <ProductsSection content={c.products} products={c.products.productIds.map((id) => products[id])} cta={resolveCta(c.products.cta)} />
+      <ProductsSection
+        content={c.products}
+        products={c.products.productIds.map((id) => products[id])}
+        cta={resolveCta(c.products.cta)}
+        productHrefs={Object.fromEntries(c.products.productIds.map((id) => [id, buildProductWhatsAppUrl(products[id].name)]))}
+      />
     ),
     realPeople: () => <RealPeopleSection content={c.realPeople} cta={resolveCta(c.realPeople.cta)} videos={pickVideos(c.realPeople.videoIds)} />,
     bundles: () => (

@@ -327,7 +327,13 @@ export interface FooterContent {
   disclaimer: string;
   copyright: string;
   /** Kredit tersembunyi: muncul saat logo footer diklik 3x */
-  credits: { title: string; names: string[] };
+  credits: { title: string; people: CreditPerson[] };
+}
+
+export interface CreditPerson {
+  name: string;
+  linkedin?: string;
+  github?: string;
 }
 
 export interface PageConfig {

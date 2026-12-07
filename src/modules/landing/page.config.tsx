@@ -472,7 +472,11 @@ export const pageConfig: PageConfig = {
     copyright: "© 2026 Jaxlab. All rights reserved.",
     credits: {
       title: "Website dibuat oleh",
-      names: ["Famadha Nugraha Setyajati", "Muhammad Abu Bakar Ashidiq", "Surya Dharma Bakti"],
+      people: [
+        { name: "Famadha Nugraha Setyajati", linkedin: "https://www.linkedin.com/in/famadha-nugraha-setyajati-42aaa6287/" },
+        { name: "Muhammad Abu Bakar Ashidiq", github: "https://github.com/ahmadasshidiq" },
+        { name: "Surya Dharma Bakti", github: "https://github.com/suryadharmabakti" },
+      ],
     },
   },
 };

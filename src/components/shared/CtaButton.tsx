@@ -41,6 +41,7 @@ export function CtaButton({
     <Link
       href={href}
       onClick={() => trackCtaClick(location, offerSlug)}
+      {...(/^https?:\/\//.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
         "group inline-flex items-center justify-center gap-2.5 rounded-full font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
         size === "lg" && "min-h-14 px-8 text-base md:text-lg",
