@@ -203,9 +203,9 @@ export function CheckoutClient({ config }: { config: CheckoutConfig }) {
           <div className="mt-8 border-t border-line pt-6">
             <p className="font-semibold text-ink">{m.name}</p>
             {order.method === "qris" ? (
-              <div className="relative mt-4 aspect-square w-56">
+              <div className={cn("relative mt-4 w-64", paymentInfo.qrisImage ? "aspect-[410/475] rounded-xl bg-white p-3 ring-1 ring-line" : "aspect-square w-56")}>
                 {paymentInfo.qrisImage ? (
-                  <Image src={paymentInfo.qrisImage} alt="Kode QRIS Jaxlab" fill className="object-contain" />
+                  <Image src={paymentInfo.qrisImage} alt="Kode QRIS Jaxlab" fill sizes="256px" className="object-contain p-3" />
                 ) : (
                   // TODO: QRIS resmi / QR dinamis dari payment gateway
                   <Placeholder label="Kode QRIS" hint="Akan dibuat otomatis oleh payment gateway" />

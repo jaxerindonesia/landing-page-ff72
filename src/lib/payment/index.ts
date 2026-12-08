@@ -97,5 +97,5 @@ export const paymentInfo = {
     { bank: "BCA", number: "—", holder: "PT Jaxlab (TODO)" },
     { bank: "Mandiri", number: "—", holder: "PT Jaxlab (TODO)" },
   ],
-  qrisImage: null as string | null,
+  qrisImage: "/assets/payment/qris-jaxlab.png" as string | null,
 };
